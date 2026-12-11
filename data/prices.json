@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-10T06:55:46.736Z",
+ "updatedAt": "2026-12-11T00:18:31.699Z",
  "products": {
   "geekom-a6": {
    "name": "Geekom A6 (Ryzen 7 6800H, 680M)",
@@ -8,10 +8,10 @@
    "error": null,
    "checkedAt": "2026-11-21T20:00:43.342Z",
    "current": {
-    "price": 680.15,
+    "price": 718,
     "strikePrice": null,
-    "available": true,
-    "at": "2026-12-10T06:55:46.736Z"
+    "available": null,
+    "at": "2026-12-11T00:18:31.699Z"
    },
    "lowest": {
     "price": 565.74,
@@ -47,11 +47,16 @@
      "t": "2026-12-10T06:55:46.736Z",
      "price": 680.15,
      "available": true
+    },
+    {
+     "t": "2026-12-11T00:18:31.699Z",
+     "price": 718,
+     "available": null
     }
    ],
    "url": "https://www.galaxus.ch/de/s1/product/geekom-a6-512-gb-16-gb-amd-ryzen-7-6800h-radeon-680m-pc-66104432",
    "matchedName": "A6 (512 GB, 16 GB, AMD Ryzen 7 6800H, Radeon 680M)",
-   "availabilityRaw": "FULL",
+   "availabilityRaw": "QUARTER",
    "specsText": "Geekom A6 (512 GB, 16 GB, AMD Ryzen 7 6800H, Radeon 680M) PC Der GEEKOM Mini-PC A6 ist eine kompakte Computerlösung für vielfältige Anwendungen, ausgestattet mit einem AMD Ryzen 7 6800 Prozessor mit einer maximalen Boost-Taktfrequenz von 4,7 GHz. Das System verfügt über 16 GB Arbeitsspeicher und eine 512 GB Solid-State-Festplatte, was reaktionsschnelle Leistung für Multitasking und Datenzugriff bietet. Als Mini-PC mit raumoptimierten Abmessungen eignet er sich gut als Home-Theater-PC (HTPC) für Medienkonsum, Büroproduktivität oder leichte kreative Aufgaben. Die im Prozessor integrierte AMD Radeon Grafik unterstützt Display-Ausgänge für Multimedia- und Alltagscomputing-Bedürfnisse. Konstruiert mit typischer Wärme-management-Aufmerksamkeit kompakter Bauformen, bewahrt er Betriebsstabilität bei längerer Nutzung. Anschlussoptionen umfassen mehrere USB-Anschlüsse, HDMI und andere Standard-Schnittstellen für Peripheriegeräte. Der Solid-State-Speicher trägt zu schnelleren Startzeiten und Anwendungsladezeiten im Vergleich zu traditionellen Festplatten bei. Dieses Modell stellt ein Nachfolgemodell von früheren Generationen in GEEKOMs Mini-PC-Reihe dar und bietet aktualisierte Komponenten in einem vertrauten kompakten Design. Sein geringer Platzbedarf macht ihn geeignet für die Platzierung in Unterhaltungszentren, Arbeitsbereichen oder anderen Bereichen, wo vollwertige Desktop-Computer unpraktisch wären. Die Kombination aus Prozessorleistung und Speicherkapazität ermöglicht effiziente Handhabung von Bürosoftware, Webbrowsing und Streaming-Inhalten. Wie bei allen kompakten Computergeräten sollte ausreichende Belüftung für optimale Leistung gewährleistet sein. Das System kommt gebrauchsfertig mit installiertem Betriebssystem an und erfordert nur den Anschluss an Stromversorgung, Display und Eingabegeräte. CH Stromkabel wird benötigt."
   },
   "gmktec-m6-ultra": {
@@ -63,8 +68,8 @@
    "current": {
     "price": 743,
     "strikePrice": null,
-    "available": null,
-    "at": "2026-12-10T06:55:46.736Z"
+    "available": true,
+    "at": "2026-12-11T00:18:31.699Z"
    },
    "lowest": {
     "price": 698,
@@ -100,11 +105,16 @@
      "t": "2026-12-10T06:55:46.736Z",
      "price": 743,
      "available": null
+    },
+    {
+     "t": "2026-12-11T00:18:31.699Z",
+     "price": 743,
+     "available": true
     }
    ],
    "url": "https://www.galaxus.ch/de/s1/product/gmktec-m6-ultra-1000-gb-32-gb-amd-ryzen-5-7640hs-pc-65189705",
    "matchedName": "M6 Ultra (1000 GB, 32 GB, AMD Ryzen 5 7640HS)",
-   "availabilityRaw": "THREE_QUARTER",
+   "availabilityRaw": "TICK",
    "specsText": "GMKtec M6 Ultra (1000 GB, 32 GB, AMD Ryzen 5 7640HS) PC Der MINI PC GMKtec M6 Ultra ist eine kompakte und leistungsstarke Desktop-Lösung, die mit einem AMD Ryzen 5 7640HS Prozessor ausgestattet ist. Mit 32 GB RAM und einer 1 TB SSD bietet dieses Gerät eine beeindruckende Leistung für verschiedene Anwendungen, von Büroarbeiten bis hin zu Multimedia-Anwendungen. Der Small Form-Faktor ermöglicht eine platzsparende Integration in jede Umgebung, während das vorinstallierte Windows 11 Pro eine benutzerfreundliche und moderne Benutzeroberfläche bietet. Die integrierte Grafik sorgt für eine ausreichende visuelle Leistung, während die Luftkühlung für einen leisen Betrieb sorgt. Der MINI PC ist zudem mit WLAN ausgestattet, was eine flexible und kabellose Verbindung ermöglicht.\n\n- Kompakter Small Form-Faktor für platzsparende Nutzung\n- Leistungsstarker AMD Ryzen 5 7640HS Prozessor\n- 32 GB RAM für reibungsloses Multitasking\n- 1 TB SSD für schnellen Zugriff auf Daten und Anwendungen."
   },
   "beelink-ser8": {
@@ -117,7 +127,7 @@
     "price": 946,
     "strikePrice": 1126,
     "available": true,
-    "at": "2026-12-10T06:55:46.736Z"
+    "at": "2026-12-11T00:18:31.699Z"
    },
    "lowest": {
     "price": 946,
@@ -153,6 +163,11 @@
      "t": "2026-12-10T06:55:46.736Z",
      "price": 946,
      "available": true
+    },
+    {
+     "t": "2026-12-11T00:18:31.699Z",
+     "price": 946,
+     "available": true
     }
    ],
    "url": "https://www.galaxus.ch/de/s1/product/beelink-ser8-1000-gb-32-gb-amd-ryzen-7-8845hs-pc-71324419",
@@ -165,7 +180,7 @@
    "shop": "Digitec/Galaxus",
    "status": "error",
    "error": "Kein passender Treffer für «Philips Evnia 27M2N3500PF». Bitte den Produktlink eintragen.",
-   "checkedAt": "2026-12-10T06:55:46.736Z"
+   "checkedAt": "2026-12-11T00:18:31.699Z"
   },
   "asus-vg27aq5a": {
    "name": "ASUS TUF Gaming VG27AQ5A",
@@ -177,7 +192,7 @@
     "price": 165,
     "strikePrice": null,
     "available": true,
-    "at": "2026-12-10T06:55:46.736Z"
+    "at": "2026-12-11T00:18:31.699Z"
    },
    "lowest": {
     "price": 162,
@@ -211,6 +226,11 @@
     },
     {
      "t": "2026-12-10T06:55:46.736Z",
+     "price": 165,
+     "available": true
+    },
+    {
+     "t": "2026-12-11T00:18:31.699Z",
      "price": 165,
      "available": true
     }
