@@ -1,12 +1,12 @@
 {
- "updatedAt": "2026-12-18T06:43:07.807Z",
+ "updatedAt": "2026-12-18T18:59:29.873Z",
  "products": {
   "geekom-a6": {
    "name": "Geekom A6 (Ryzen 7 6800H, 680M)",
    "shop": "Digitec/Galaxus",
    "status": "error",
    "error": "Produkt 66104432 nicht unter den Suchtreffern für «Geekom A6 6800H». Suchbegriff in der Wunschliste anpassen.",
-   "checkedAt": "2026-12-18T06:43:07.807Z",
+   "checkedAt": "2026-12-18T18:59:29.873Z",
    "current": {
     "price": 718,
     "strikePrice": null,
@@ -69,7 +69,7 @@
     "price": 743,
     "strikePrice": null,
     "available": true,
-    "at": "2026-12-18T06:43:07.807Z"
+    "at": "2026-12-18T18:59:29.873Z"
    },
    "lowest": {
     "price": 698,
@@ -120,6 +120,11 @@
      "t": "2026-12-18T06:43:07.807Z",
      "price": 743,
      "available": true
+    },
+    {
+     "t": "2026-12-18T18:59:29.873Z",
+     "price": 743,
+     "available": true
     }
    ],
    "url": "https://www.galaxus.ch/de/s1/product/gmktec-m6-ultra-1000-gb-32-gb-amd-ryzen-5-7640hs-pc-65189705",
@@ -137,7 +142,7 @@
     "price": 946,
     "strikePrice": 1126,
     "available": true,
-    "at": "2026-12-18T06:43:07.807Z"
+    "at": "2026-12-18T18:59:29.873Z"
    },
    "lowest": {
     "price": 946,
@@ -188,19 +193,24 @@
      "t": "2026-12-18T06:43:07.807Z",
      "price": 946,
      "available": true
+    },
+    {
+     "t": "2026-12-18T18:59:29.873Z",
+     "price": 946,
+     "available": true
     }
    ],
    "url": "https://www.galaxus.ch/de/s1/product/beelink-ser8-1000-gb-32-gb-amd-ryzen-7-8845hs-pc-71324419",
    "matchedName": "SER8 (1000 GB, 32 GB, AMD Ryzen 7 8845HS)",
    "availabilityRaw": "TICK",
-   "specsText": "Beelink SER8 (1000 GB, 32 GB, AMD Ryzen 7 8845HS) PC Besserer Wert, unschlagbare Leistung – Der Beelink SER8 Mini-PC wird von einem AMD Ryzen 7 8745HS Prozessor mit einer maximalen Turbo-Frequenz von 4,9 GHz und einer AMD Radeon 780M iGPU angetrieben. Entsprechend einem 8845HS ohne den Ryzen AI Engine NPU bietet der 8745HS ein besseres Preis-Leistungs-Verhältnis und ebenso unschlagbare Leistung.\n\nEinfache Erweiterung und neue RAM-Konfiguration – Der SER8 8745HS unterstützt Dual-Channel DDR5 5600MHz RAM von bis zu 256 GB, sodass Sie Aufgaben im Handumdrehen erledigen können. Unter der Haube des SER8 befinden sich zwei M.2 PCIe 4.0 SSD-Steckplätze, die bis zu 8 TB schnellen internen Speicher unterstützen.\n\n32 dB nahezu geräuschloser Betrieb – Die Luftansaugung von unten ist so effizient bei der Wärmeableitung, dass der SER8 sehr niedrige Lüftergeschwindigkeiten benötigt, um bei 65W TDP kühl und stabil zu bleiben, was einen nahezu geräuschlosen Betrieb gewährleistet. Da es keine Lüftungsschlitze an der Ober- und Seitenfläche gibt, kann der SER8 nun ein erfrischenderes Design haben. Das integrierte Metallgehäuse bietet nicht nur eine hervorragende strukturelle Integrität, sondern wirkt auch als Geräuschdämpfer und sorgt für ein leises Nutzungserlebnis.\n\nUltra-praktisches staubdichtes Design – Der neue hochdichte Metallfilter an der Unterseite sorgt für optimalen Luftstrom, hält Staub aus dem SER8 fern und vermeidet Staubansammlungen sowie staubbedingte Probleme.\n\nDreifach-Display-Ausgang – Mit HDMI 2.1, DisplayPort 1.4 und voll funktionsfähigem USB4 unterstützt der SER8 Dreifach-Display und 4K-Ausgabe.\n\nCPU: AMD Ryzen 7 8745HS 8C/16T 4,9 GHz maximale Turbo-Frequenz, 16 MB L3-Cache  \nGPU: AMD Radeon 780M, 12 Kerne 2600 MHz  \nSpeicher: Dual SO-DIMM DDR5 5600MHz Steckplatz, max. 256 GB  \nSpeicher: Dual M.2 2280 PCIe 4.0 x4, max. 8 TB (4 TB x 2)  \nKühlsystem: MSC 2.0 Kühlsystem, Dampfkamm, leiser Lüfter, SSD-Kühler  \nDreifach-Display: DP1.4 (4K 144Hz) x1, HDMI 2.1 (4K 120Hz) x1, USB4 (40Gbps/TBT3/PD/DP1.4) x1  \nUnterstützt 4K-Ausgabe  \nFarbe: Frostsilber  \nAbmessungen & Gewicht: 0,814L, 0,75 kg  \nDrahtloses Netzwerk: WiFi 6 (Intel AX200), Bluetooth 5.2  \nAdapter: Eingang: 100-240V AC, 50/60Hz, Ausgang: 19V 5,26A  \nBetriebssystem: Windows 11 Pro."
+   "specsText": "Beelink SER8 (1000 GB, 32 GB, AMD Ryzen 7 8845HS) PC Besserer Wert, unschlagbare Leistung – Der Beelink SER8 Mini-PC wird von einem AMD Ryzen 7 8745HS Prozessor mit einer maximalen Turbo-Frequenz von 4,9 GHz und einer AMD Radeon 780M iGPU angetrieben. Entsprechend einem 8845HS ohne den Ryzen AI Engine NPU bietet der 8745HS ein besseres Preis-Leistungs-Verhältnis und ebenso unschlagbare Leistung.\n\nEinfache Erweiterung und neue RAM-Konfiguration – Der SER8 8745HS unterstützt Dual-Channel DDR5 5600MHz RAM von bis zu 256 GB, sodass Sie Aufgaben im Handumdrehen erledigen können. Unter der Haube des SER8 befinden sich zwei M.2 PCIe 4.0 SSD-Steckplätze, die bis zu 8 TB schnellen internen Speicher unterstützen.\n\n32 dB nahezu geräuschloser Betrieb – Die Luftansaugung von unten ist so effizient bei der Wärmeableitung, dass der SER8 sehr niedrige Lüftergeschwindigkeiten benötigt, um bei 65W TDP kühl und stabil zu bleiben, was einen nahezu geräuschlosen Betrieb gewährleistet. Da es keine Lüftungsschlitze an der Ober- und Seitenfläche gibt, kann der SER8 nun ein erfrischenderes Design haben. Das integrierte Metallgehäuse bietet nicht nur eine hervorragende strukturelle Integrität, sondern wirkt auch als Geräuschdämpfer und sorgt für ein leises Nutzungserlebnis.\n\nUltra-praktisches staubdichtes Design – Der neue hochdichte Metallfilter an der Unterseite sorgt für optimalen Luftstrom, hält Staub aus dem SER8 fern und vermeidet Staubansammlungen sowie staubbedingte Probleme.\n\nCPU: AMD Ryzen 7 8745HS 8C/16T 4,9 GHz maximale Turbo-Frequenz, 16 MB L3-Cache  \nGPU: AMD Radeon 780M, 12 Kerne 2600 MHz  \nSpeicher: 1x 32GB SO-DIMM DDR5 5600MHz, max. 256 GB\nDrahtloses Netzwerk: WiFi 6 (Intel AX200), Bluetooth 5.2  \nAdapter: Eingang: 100-240V AC, 50/60Hz, Ausgang: 19V 5,26A  \nBetriebssystem: Windows 11 Pro."
   },
   "philips-27m2n3500pf": {
    "name": "Philips Evnia 27M2N3500PF",
    "shop": "Digitec/Galaxus",
    "status": "error",
    "error": "Kein passender Treffer für «Philips Evnia 27M2N3500PF». Bitte den Produktlink eintragen.",
-   "checkedAt": "2026-12-18T06:43:07.807Z"
+   "checkedAt": "2026-12-18T18:59:29.873Z"
   },
   "asus-vg27aq5a": {
    "name": "ASUS TUF Gaming VG27AQ5A",
@@ -212,7 +222,7 @@
     "price": 149,
     "strikePrice": null,
     "available": true,
-    "at": "2026-12-18T06:43:07.807Z"
+    "at": "2026-12-18T18:59:29.873Z"
    },
    "lowest": {
     "price": 149,
@@ -261,6 +271,11 @@
     },
     {
      "t": "2026-12-18T06:43:07.807Z",
+     "price": 149,
+     "available": true
+    },
+    {
+     "t": "2026-12-18T18:59:29.873Z",
      "price": 149,
      "available": true
     }
