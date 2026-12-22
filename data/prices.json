@@ -1,12 +1,12 @@
 {
- "updatedAt": "2026-12-20T18:33:48.957Z",
+ "updatedAt": "2026-12-22T18:00:00.232Z",
  "products": {
   "geekom-a6": {
    "name": "Geekom A6 (Ryzen 7 6800H, 680M)",
    "shop": "Digitec/Galaxus",
    "status": "error",
    "error": "Produkt 66104432 nicht unter den Suchtreffern für «Geekom A6 6800H». Suchbegriff in der Wunschliste anpassen.",
-   "checkedAt": "2026-12-20T18:33:48.957Z",
+   "checkedAt": "2026-12-22T18:00:00.232Z",
    "current": {
     "price": 718,
     "strikePrice": null,
@@ -69,7 +69,7 @@
     "price": 743,
     "strikePrice": null,
     "available": true,
-    "at": "2026-12-20T18:33:48.957Z"
+    "at": "2026-12-22T18:00:00.232Z"
    },
    "lowest": {
     "price": 698,
@@ -135,6 +135,11 @@
      "t": "2026-12-20T18:33:48.957Z",
      "price": 743,
      "available": true
+    },
+    {
+     "t": "2026-12-22T18:00:00.232Z",
+     "price": 743,
+     "available": true
     }
    ],
    "url": "https://www.galaxus.ch/de/s1/product/gmktec-m6-ultra-1000-gb-32-gb-amd-ryzen-5-7640hs-pc-65189705",
@@ -152,7 +157,7 @@
     "price": 946,
     "strikePrice": null,
     "available": true,
-    "at": "2026-12-20T18:33:48.957Z"
+    "at": "2026-12-22T18:00:00.232Z"
    },
    "lowest": {
     "price": 946,
@@ -218,6 +223,11 @@
      "t": "2026-12-20T18:33:48.957Z",
      "price": 946,
      "available": true
+    },
+    {
+     "t": "2026-12-22T18:00:00.232Z",
+     "price": 946,
+     "available": true
     }
    ],
    "url": "https://www.galaxus.ch/de/s1/product/beelink-ser8-1000-gb-32-gb-amd-ryzen-7-8845hs-pc-71324419",
@@ -230,7 +240,7 @@
    "shop": "Digitec/Galaxus",
    "status": "error",
    "error": "Kein passender Treffer für «Philips Evnia 27M2N3500PF». Bitte den Produktlink eintragen.",
-   "checkedAt": "2026-12-20T18:33:48.957Z"
+   "checkedAt": "2026-12-22T18:00:00.232Z"
   },
   "asus-vg27aq5a": {
    "name": "ASUS TUF Gaming VG27AQ5A",
@@ -242,7 +252,7 @@
     "price": 148,
     "strikePrice": null,
     "available": true,
-    "at": "2026-12-20T18:33:48.957Z"
+    "at": "2026-12-22T18:00:00.232Z"
    },
    "lowest": {
     "price": 148,
@@ -306,6 +316,11 @@
     },
     {
      "t": "2026-12-20T18:33:48.957Z",
+     "price": 148,
+     "available": true
+    },
+    {
+     "t": "2026-12-22T18:00:00.232Z",
      "price": 148,
      "available": true
     }
