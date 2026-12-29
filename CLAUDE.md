@@ -7,7 +7,7 @@ gehostet, ohne Threads. Keine Spiele/BIOS mitliefern oder verlinken.
 
 ## Stand
 Fertig: Design nach Vorlage, Bibliothek mit Covern, Menü, 3 Plätze + automatisches Fortsetzen, Export/Import, Offline.
-Offen: Rückmeldung vom echten iPhone (Ton im Stromsparmodus, App-Wechsel, Tastengefühl).
+Vom Nutzer auf dem iPhone bestätigt: Ton sauber, gut spielbar (auch im Stromsparmodus). App-Symbol im Tusche-Stil seines Home-Bildschirms.
 
 ## Aufbau
 - `vendor/` unveränderte EmulatorJS-Dateien und Kerne; `scripts/ejs-vorbereiten.mjs` macht daraus `public/ejs`
