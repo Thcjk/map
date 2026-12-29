@@ -15,6 +15,8 @@ Vom Nutzer auf dem iPhone bestätigt: Ton sauber, gut spielbar (auch im Stromspa
 - `src/emulator.ts` Schicht um EmulatorJS · `src/spiel.ts` laufendes Spiel, Sichern, Menü
 - `src/geraet.ts` zeichnet das Gerät (SVG) und legt die Trefferflächen fest · `src/schrift.ts` Strichschrift
 - Neues Design: Eintrag in `src/designs.ts` (Farben + Formen), Zeichnung in `src/kontur.ts`; `src/designwahl.ts` ist der Dialog
+- Bibliothek und Menüs: retro-modern (Steckmodule, Pixel-Symbole in `src/symbole.ts`, Schrift Pixelify nur für feste Wörter ohne Zahlen)
+- `src/flaeche.ts` gleicht die zu kleine Höhe aus, die iOS einer Home-Bildschirm-App meldet (fehlte genau die Statusleiste)
 - `src/tasten.ts` reine Tastenlogik · `src/eingabe.ts` Pointer Events
 - `src/bibliothek.ts`, `src/import.ts`, `src/speicher.ts` (IndexedDB), `src/cover.ts`, `src/sicherung.ts`
 - `public/cover/*.txt` Dateinamen aus libretro-thumbnails (nur echte Dateien, keine Verknüpfungen)

@@ -1,5 +1,6 @@
 // Zeichnet das Gerät nach der Vorlage und legt fest, wo die Tasten und ihre Trefferflächen liegen.
 // Alle Lagen sind Anteile der Vorlage; ein einziger Ort für Bild UND Berührung, damit nichts auseinanderläuft.
+import { hoehe as bildschirmhoehe } from './flaeche';
 import { BILD, type System } from './masse';
 import { designMitId } from './designs';
 import { konturBedienung, konturGehaeuse, konturSchriftzug } from './kontur';
@@ -113,7 +114,7 @@ function bedienung(w: number, hGanz: number, unten: number, gba: boolean) {
 export function zeichneGeraet(system: System) {
   document.body.dataset.system = system;
   const gba = system === 'gba';
-  const w = innerWidth, h = innerHeight, dpr = devicePixelRatio;
+  const w = innerWidth, h = bildschirmhoehe(), dpr = devicePixelRatio;
   const stil = getComputedStyle($('#sicher'));
   const oben = parseFloat(stil.paddingTop) || 0, unten = parseFloat(stil.paddingBottom) || 0;
   $('#gehaeuse').innerHTML = design.kontur ? konturGehaeuse(design, w, h, oben, unten) : '';

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { finde, kurz } from '../src/cover';
+import { anzeige, finde, kurz } from '../src/cover';
 import { entpacke, packe } from '../src/sicherung';
 import { Takt } from '../src/takt';
 
@@ -27,4 +27,10 @@ test('Sicherung: hin und zurück, fremde Dateien werden abgelehnt', () => {
   const s = [{ schluessel: '0123456789abcdef/sram', daten: new Uint8Array([1, 2, 3]).buffer, zeit: 5 }, { schluessel: '../boese', daten: new Uint8Array(1).buffer, zeit: 5 }];
   expect(entpacke(packe(s))).toEqual([s[0]]);
   expect(() => entpacke(new Uint8Array(20))).toThrow('keine Sicherung');
+});
+
+test('Titel schön anzeigen', () => {
+  expect(anzeige('Legend of Zelda, The - The Minish Cap (USA)')).toBe('The Legend of Zelda: The Minish Cap');
+  expect(anzeige('Need for Speed - Underground 2 (E)')).toBe('Need for Speed: Underground 2');
+  expect(anzeige('Tetris')).toBe('Tetris');
 });

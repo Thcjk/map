@@ -1,6 +1,7 @@
 // Dialog «Design»: kleine Vorschau antippen, das Design wechselt sofort (auch im laufenden Spiel).
 import { el } from './bild';
 import { DESIGNS, designMitId, type Design } from './designs';
+import { flaecheSetzen } from './flaeche';
 import { setzeDesign, zeichneGeraet } from './geraet';
 import type { System } from './masse';
 
@@ -8,6 +9,7 @@ const gewaehlt = () => designMitId(localStorage.getItem('design')).id;
 
 /** Neu zeichnen: beim Start, beim Wechsel und wenn sich der Bildschirm ändert */
 export function zeichnen() {
+  flaecheSetzen();
   zeichneGeraet((document.body.dataset.system as System) || 'gb');
 }
 

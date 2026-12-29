@@ -3,8 +3,12 @@ import { bibliothek } from './bibliothek';
 import { designwahl } from './designwahl';
 import { verbindeTasten } from './eingabe';
 import { taste, tonWecken } from './emulator';
+import { festhalten } from './flaeche';
 import { menueEinrichten, spielen } from './spiel';
+import { symboleEinsetzen } from './symbole';
 
+festhalten();
+symboleEinsetzen();
 designwahl(); // zeichnet das Gerät im gewählten Design
 menueEinrichten(verbindeTasten(document.getElementById('bedienung')!, taste));
 bibliothek(spielen);

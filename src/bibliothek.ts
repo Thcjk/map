@@ -1,9 +1,10 @@
 // Bibliothek: importieren, spielen, Cover, umbenennen, löschen, Spielstände sichern.
 import { el, zeichne } from './bild';
-import { coverVorschlaege, kurz } from './cover';
+import { anzeige, coverVorschlaege, kurz } from './cover';
 import { leseDatei } from './import';
 import { entpacke, packe } from './sicherung';
-import { aendern, alleStaende, hinzufuegen, liste, loeschen, staendeEinsetzen, type Spiel } from './speicher';
+import { aendern, alleStaende, hinzufuegen, liste, loeschen, staendeEinsetzen, stand, type Spiel } from './speicher';
+import { symbol } from './symbole';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -34,46 +35,59 @@ export function bibliothek(spielen: (s: Spiel, fortsetzen: boolean) => Promise<v
     (e as Error)?.name === 'QuotaExceededError' ? 'Der Speicher ist voll.' : (e as Error)?.message || 'Das hat nicht geklappt.';
   const fehler = (e: unknown) => { info.textContent = fehlertext(e); };
 
+  let filter = 'alle';
   const zeigen = async () => {
     const spiele = await liste();
+    const auto = spiele[0] && (await stand(spiele[0].id, 'auto'));
     $('leer').hidden = spiele.length > 0;
     $('sichern').hidden = false;
-    $('zuletzt').replaceChildren(...(spiele[0] ? [held(spiele[0])] : []));
+    $('zuletzt').replaceChildren(...(spiele[0] ? [held(spiele[0], auto?.bild)] : []));
     $('alle').hidden = !spiele.length;
-    $('anzahl').textContent = String(spiele.length);
-    $('liste').replaceChildren(...spiele.map(karte));
+    // Umschalter nur zeigen, wenn es Spiele für beide Geräte gibt
+    const gemischt = new Set(spiele.map((s) => s.system)).size > 1;
+    if (!gemischt) filter = 'alle';
+    $('filter').hidden = !gemischt;
+    for (const k of $('filter').children) k.setAttribute('aria-pressed', String((k as HTMLElement).dataset.filter === filter));
+    const sichtbar = spiele.filter((s) => filter === 'alle' || s.system === filter);
+    $('anzahl').textContent = String(sichtbar.length);
+    $('liste').replaceChildren(...sichtbar.map(karte));
+  };
+  $('filter').onclick = (e) => {
+    const f = (e.target as HTMLElement).dataset.filter;
+    if (f) { filter = f; void zeigen(); }
   };
 
-  function coverBild(s: Spiel) {
-    const cover = el('div', 'cover');
-    cover.dataset.art = s.system;
-    if (s.bild) {
-      const bild = new Image();
-      bild.src = s.bild;
-      bild.alt = '';
-      if (!s.eigenesBild) bild.className = 'auto';
-      cover.append(bild);
-    } else cover.append(el('div', 'modul', kurz(s.titel)));
-    return cover;
-  }
+  const foto = (src: string, klasse = '') => Object.assign(new Image(), { src, alt: '', className: klasse });
   const los = (s: Spiel) => () => { spielen(s, true).catch(fehler); };
 
-  /** Grosse Karte oben: zuletzt gespieltes Spiel */
-  function held(s: Spiel) {
-    const k = el('button', 'held', coverBild(s), el('div', 'held-text', el('small', '', s.gespielt ? 'WEITERSPIELEN' : 'NEU DABEI'),
-      el('strong', '', kurz(s.titel)), el('span', '', `${s.endung.toUpperCase()} · ${wann(s.gespielt)}`)), el('i', 'play'));
-    k.setAttribute('aria-label', `${kurz(s.titel)} weiterspielen`);
+  /** Grosser Bildschirm oben: zuletzt gespieltes Spiel, genau dort, wo du aufgehört hast */
+  function held(s: Spiel, moment?: string) {
+    const schirm = el('div', 'schirm');
+    schirm.dataset.art = s.system;
+    if (moment) schirm.append(foto(moment, 'pixel'));
+    else if (s.bild) schirm.append(foto(s.bild, 'unscharf'), foto(s.bild, s.eigenesBild ? '' : 'pixel'));
+    else schirm.append(el('span', '', anzeige(s.titel)));
+    const play = el('i', 'play');
+    play.innerHTML = symbol('start', 22);
+    const k = el('button', 'held', el('div', 'streifen', el('span', '', s.gespielt ? 'Weiterspielen' : 'Neu dabei')), schirm,
+      el('div', 'held-text', el('strong', '', anzeige(s.titel)), el('span', '', `${s.endung.toUpperCase()} · ${wann(s.gespielt)}`)), play);
+    k.setAttribute('aria-label', `${anzeige(s.titel)} ${s.gespielt ? 'weiterspielen' : 'spielen'}`);
     k.onclick = los(s);
     return k;
   }
+  /** Ein Spiel als Steckmodul: Griffrillen oben, das Cover ist der Aufkleber */
   function karte(s: Spiel) {
-    const start = el('button', 'start', coverBild(s), el('div', 'titel', kurz(s.titel)), el('small', '', s.endung.toUpperCase()));
-    start.setAttribute('aria-label', `${kurz(s.titel)} spielen`);
+    const aufkleber = el('div', 'aufkleber', s.bild ? foto(s.bild, s.eigenesBild ? '' : 'pixel') : el('span', '', anzeige(s.titel)));
+    const modul = el('div', 'modul', aufkleber);
+    modul.dataset.art = s.endung;
+    const start = el('button', 'start', modul, el('div', 'titel', anzeige(s.titel)));
+    start.setAttribute('aria-label', `${anzeige(s.titel)} spielen`);
     start.onclick = los(s);
-    const mehr = el('button', 'mehr', el('span', '', '⋯'));
-    mehr.setAttribute('aria-label', `${kurz(s.titel)}: Optionen`);
-    mehr.onclick = () => { gewaehlt = s; $('aktionen-titel').textContent = kurz(s.titel); dialog.showModal(); };
-    return el('li', '', start, mehr);
+    const mehr = el('button', 'mehr');
+    mehr.innerHTML = symbol('mehr', 15);
+    mehr.setAttribute('aria-label', `${anzeige(s.titel)}: Optionen`);
+    mehr.onclick = () => { gewaehlt = s; $('aktionen-titel').textContent = anzeige(s.titel); dialog.showModal(); };
+    return el('li', '', start, el('div', 'fuss', el('small', '', s.endung.toUpperCase()), mehr));
   }
 
   /** Sucht für alle Spiele ohne echtes Cover einmal automatisch. Ohne Netz: beim nächsten Öffnen wieder. */
@@ -120,11 +134,11 @@ export function bibliothek(spielen: (s: Spiel, fortsetzen: boolean) => Promise<v
     cover: () => { $<HTMLInputElement>('covername').value = kurz(gewaehlt.titel); coverDialog.showModal(); void vorschlaege(); },
     bild: () => $('bilddatei').click(),
     name: async () => {
-      const neu = prompt('Neuer Name', kurz(gewaehlt.titel))?.trim();
+      const neu = prompt('Neuer Name', anzeige(gewaehlt.titel))?.trim();
       if (neu) await aendern(gewaehlt.id, { titel: neu });
     },
     loeschen: async () => {
-      if (confirm(`«${kurz(gewaehlt.titel)}» löschen? Der Spielstand bleibt und ist nach einem neuen Import wieder da.`)) await loeschen(gewaehlt.id);
+      if (confirm(`«${anzeige(gewaehlt.titel)}» löschen? Der Spielstand bleibt und ist nach einem neuen Import wieder da.`)) await loeschen(gewaehlt.id);
     },
   };
   for (const d of [dialog, coverDialog]) d.addEventListener('click', async (e) => {

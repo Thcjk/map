@@ -6,6 +6,7 @@ Kern gambatte (Game Boy, Game Boy Color): GPL-2.0. https://github.com/EmulatorJS
 Kern mGBA (Game Boy Advance): MPL-2.0. https://github.com/EmulatorJS/mgba (Text: ejs/cores/LICENSE-mgba.txt)
 RetroArch (in beiden Kernen): GPL-3.0. https://github.com/EmulatorJS/RetroArch
 fflate: MIT. Copyright (c) Arjun Barrett. https://github.com/101arrowz/fflate
+Schrift Pixelify Sans: SIL Open Font License 1.1. Copyright 2021 The Pixelify Sans Project Authors. https://github.com/eifetx/Pixelify-Sans
 
 Cover-Bilder werden auf Wunsch des Nutzers aus der Sammlung https://github.com/libretro-thumbnails geladen
 und gehören den jeweiligen Rechteinhabern. Sie sind nicht Teil dieser App.

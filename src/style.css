@@ -1,10 +1,12 @@
+@font-face { font-family: Pixelify; src: url(./pixelify-sans.woff2) format("woff2"); font-weight: 400 700; font-display: block; }
 :root { --gehaeuse: #F2EFD0; --schatten: #DFD8BE; --dunkel: #360E31; --rot: #85002F; --linie: #C0BBA1; --lila: #7A5778;
   --rand: #FAF6E2; --hell: #F2EFD0; --knopfgrau: #CFC8AB; --aufrot: #F7E9EC; /* Bibliothek und Menüs */
   --koerper: #F2EFD0; --rahmen: #360E31; --rahmentext: #E9DDE6; --lampe: #E3123F; --leer: #80C99B; --kante: transparent; --schalter: #C0BBA1; --schaltertext: #F2EFD0; /* Gerät, siehe designs.ts */
  
   --oben: env(safe-area-inset-top, 0px); --unten: env(safe-area-inset-bottom, 0px); }
 * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
-html, body { position: fixed; inset: 0; overflow: hidden; background: var(--gehaeuse); color: var(--dunkel);
+html { height: 100%; background: var(--gehaeuse); overflow: hidden; }
+body { position: absolute; top: 0; left: 0; width: 100%; height: var(--hoehe, 100%); overflow: hidden; background: var(--gehaeuse); color: var(--dunkel);
   font: 500 15px/1.3 "Avenir Next", Avenir, system-ui, sans-serif; touch-action: none; overscroll-behavior: none;
   -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-text-size-adjust: 100%; }
 [hidden] { display: none !important; }
@@ -84,82 +86,135 @@ body:not([data-design="original"]) #bild { box-shadow: 0 0 0 3.5px var(--kante);
 [data-design="lila"] #rahmen { box-shadow: 0 0 0 1.5px #17131F, 0 0 0 3.5px #A48FD699; }
 [data-design="lila"] #bild { box-shadow: 0 0 0 2px #0D0A12; }
 
+/* ---------- Gemeinsames für Bibliothek und Menüs ----------
+   Aufbau modern (Gruppen, viel Luft, Tippflächen ab 44 px), Aussehen retro (Pixel-Schrift, Tasten mit Kante). */
+#bibliothek, dialog {
+  --leise: color-mix(in srgb, var(--dunkel) 70%, var(--gehaeuse));
+  --taste: color-mix(in srgb, var(--schatten) 78%, var(--rand));
+  --unterkante: color-mix(in srgb, var(--dunkel) 34%, var(--schatten));
+  --pixel: Pixelify, "Avenir Next", system-ui, sans-serif; }
+/* Pixel-Schrift nur für feste Wörter: Bei Zahlen sind 2 und 8 darin kaum zu unterscheiden */
+h2, h3, .pause, .streifen { font-family: var(--pixel); font-weight: 600; }
+.symbol { flex: none; }
+button:disabled { opacity: .35; }
+input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+/* Taste mit Kante: beim Drücken sinkt sie ein */
+.haupt, .neben, #schalter button, #coverform button, .platz button, #auswahl button {
+  background: var(--taste); border-radius: 12px; font-weight: 600; box-shadow: 0 4px 0 var(--unterkante); transition: transform 60ms, box-shadow 60ms; }
+:is(.haupt, .neben, #schalter button, #coverform button, .platz button, #auswahl button):active { transform: translateY(3px); box-shadow: 0 1px 0 var(--unterkante); }
+.haupt, .neben { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 52px; font-size: 16px; }
+.haupt, .platz button.rot { background: var(--rot); color: var(--aufrot); --unterkante: color-mix(in srgb, var(--rot) 60%, #000); }
+/* Gruppierte Liste */
+.gruppe { border-radius: 14px; background: var(--taste); box-shadow: inset 0 0 0 1.5px var(--unterkante); overflow: hidden; }
+.gruppe > * { position: relative; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 52px; padding: 0 16px; text-align: left; font-size: 16px; font-weight: 500; }
+.gruppe > * + * { border-top: 1.5px solid color-mix(in srgb, var(--unterkante) 45%, transparent); }
+.gruppe > *:active { background: var(--schatten); }
+[data-design="pop"] :is(#bibliothek, dialog) { --taste: #FFDF8C; --unterkante: #17130F; }
+.gruppe .gefahr { color: color-mix(in srgb, var(--rot) 85%, #000); font-weight: 600; }
+
 /* ---------- Bibliothek ---------- */
 #bibliothek { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
-  padding: calc(var(--oben) + 14px) 16px calc(var(--unten) + 18px);
-  background: linear-gradient(155deg, transparent 72%, var(--schatten) 72.1%) fixed, var(--gehaeuse); }
-#bibliothek > header { display: flex; align-items: center; justify-content: space-between; min-height: 58px; }
-#logo { padding-left: 2px; }
-#import { position: relative; flex: none; width: 56px; height: 56px; padding: 4px; border-radius: 50%; background: var(--schatten); box-shadow: 0 0 0 1.5px var(--rand); }
-#import span { display: grid; place-items: center; height: 100%; border-radius: 50%; background: var(--rot); color: var(--aufrot); font: 400 32px/1 system-ui; padding-bottom: 4px; }
-#import:active span { filter: brightness(1.3); transform: translateY(1px); }
-input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; }
-#info { min-height: 10px; padding: 4px 2px 8px; font-size: 14px; }
-.held { position: relative; display: flex; align-items: center; gap: 15px; width: 100%; padding: 13px 13px 13px 13px; text-align: left;
-  background: var(--dunkel); color: var(--hell); border-radius: 17px 17px 52px 17px; box-shadow: 0 0 0 2px var(--rand), 0 14px 22px -12px #0005; }
-.held .cover { flex: none; width: 116px; }
-.held-text { flex: 1; min-width: 0; }
-.held small { display: flex; align-items: center; gap: 7px; font-size: 11px; letter-spacing: .09em; color: color-mix(in srgb, var(--hell) 78%, var(--dunkel)); }
-.held small::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #E3123F; box-shadow: 0 0 6px #E3123F; }
-.held strong { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin: 5px 0 4px; font-size: 18px; line-height: 1.2; font-weight: 600; overflow-wrap: anywhere; }
-.held span { font-size: 12.5px; color: color-mix(in srgb, var(--hell) 78%, var(--dunkel)); }
-.play { align-self: flex-end; flex: none; width: 48px; height: 48px; margin: 0 6px 4px -4px; border-radius: 50%; background: var(--rot); display: grid; place-items: center; }
-.play::before { content: ""; margin-left: 4px; border: solid transparent; border-width: 9px 0 9px 15px; border-left-color: var(--aufrot); }
-#alle { margin: 24px 2px 10px; font-size: 17px; font-weight: 600; }
-#anzahl { color: color-mix(in srgb, var(--dunkel) 68%, var(--gehaeuse)); font-weight: 500; }
-#liste { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 16px 12px; }
-#liste li { position: relative; min-width: 0; }
+  padding: calc(var(--oben) + 20px) 16px calc(var(--unten) + 20px); background: var(--gehaeuse); }
+#bibliothek > header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+/* Zwei runde Knöpfe in einer Mulde, wie A und B */
+#knoepfe { display: flex; gap: 8px; padding: 5px; border-radius: 30px; background: var(--schatten); box-shadow: inset 0 2px 3px #0002, 0 1.5px 0 var(--rand); }
+.rund { position: relative; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--dunkel); color: var(--hell);
+  box-shadow: inset 0 2px 0 #fff4, inset 0 -3px 0 #0004; transition: transform 60ms; }
+.rund.rot { background: var(--rot); color: var(--aufrot); }
+.rund:active { transform: translateY(2px) scale(.96); }
+#info { padding: 0 2px 12px; font-size: 14px; } #info:empty { display: none; }
+
+/* Zuletzt gespielt: ein Bildschirm im Rahmen des Geräts */
+.held { position: relative; display: block; width: 100%; padding: 0 14px 16px; text-align: left; background: var(--dunkel); color: var(--hell);
+  border-radius: 17px 17px 58px 17px; box-shadow: 0 0 0 2px var(--rand), 0 6px 0 1px var(--unterkante); transition: transform 60ms, box-shadow 60ms; }
+.held:active { transform: translateY(4px); box-shadow: 0 0 0 2px var(--rand), 0 2px 0 1px var(--unterkante); }
+.streifen { display: flex; align-items: center; gap: 9px; height: 36px; font-size: 15px; }
+.streifen::before, .streifen::after { content: ""; flex: 1; height: 7px;
+  background: linear-gradient(var(--rot) 0 2.4px, transparent 2.4px 4.6px, color-mix(in srgb, var(--hell) 45%, var(--dunkel)) 4.6px 7px); }
+.streifen span::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 8px; border-radius: 50%; background: #E3123F; box-shadow: 0 0 7px #E3123F; }
+.schirm { position: relative; display: grid; place-items: center; height: 46vw; max-height: 214px; overflow: hidden; border-radius: 4px; background: #0D0B12; }
+.schirm img { grid-area: 1 / 1; min-height: 0; width: 100%; height: 100%; object-fit: contain; }
+.schirm .unscharf { object-fit: cover; opacity: .55; filter: blur(14px); transform: scale(1.2); }
+.schirm img:not(.unscharf) { position: relative; } .schirm span { padding: 16px; text-align: center; font-size: 20px; font-weight: 600; }
+.pixel { image-rendering: pixelated; }
+.held-text { padding: 12px 72px 0 2px; min-height: 62px; }
+.held strong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 3px; font-size: 18px; line-height: 1.22; font-weight: 600; text-wrap: balance; }
+.held-text span { font-size: 13px; color: color-mix(in srgb, var(--hell) 78%, var(--dunkel)); }
+.play { position: absolute; right: 20px; bottom: 18px; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: var(--rot); color: var(--aufrot); box-shadow: inset 0 2px 0 #fff4, inset 0 -3px 0 #0004; }
+
+#alle { display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin: 26px 0 12px; }
+#bibliothek h2 { font-size: 21px; margin-left: 2px; } #anzahl { color: var(--leise); font: 600 18px "Avenir Next", system-ui, sans-serif; }
+#menue-titel, #aktionen-titel { font: 600 20px/1.2 "Avenir Next", system-ui, sans-serif; text-wrap: balance; }
+#filter { display: flex; padding: 3px; border-radius: 12px; background: var(--schatten); box-shadow: inset 0 2px 3px #0002; }
+#filter button { min-width: 50px; height: 38px; padding: 0 11px; border-radius: 9px; font-size: 14px; font-weight: 600; color: var(--leise); }
+#filter button[aria-pressed="true"] { background: var(--dunkel); color: var(--hell); }
+
+/* Spiele als Steckmodule */
+#liste { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 18px 12px; }
+#liste li { display: flex; flex-direction: column; min-width: 0; }
 #liste .start { display: block; width: 100%; text-align: left; }
-#liste .cover { box-shadow: 0 8px 14px -8px #0006; }
-.cover { display: grid; place-items: center; aspect-ratio: 1; border-radius: 9px; overflow: hidden; background: var(--dunkel); }
-.cover img { width: 100%; height: 100%; object-fit: cover; }
-.cover img.auto { object-fit: contain; image-rendering: pixelated; } /* Spielbild ganz zeigen, nicht beschneiden */
-.modul { display: grid; place-items: center; width: 64%; height: 68%; padding: 6px; border-radius: 7px 7px 3px 3px; background: var(--linie);
-  color: var(--dunkel); font-size: 11px; line-height: 1.15; text-align: center; overflow: hidden; overflow-wrap: anywhere; }
-[data-art="gba"] .modul { height: 48%; width: 80%; }
-.titel { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 7px 1px 0; font-size: 13px; line-height: 1.2; font-weight: 600; overflow-wrap: anywhere; }
-#liste small { display: block; margin: 2px 1px 0; font-size: 11.5px; color: color-mix(in srgb, var(--dunkel) 68%, var(--gehaeuse)); }
-#liste .mehr { position: absolute; right: -4px; top: -4px; width: 48px; height: 48px; display: grid; place-items: center; }
-#liste .mehr span { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; background: var(--hell); line-height: 1; }
-#leer { display: grid; justify-items: center; gap: 10px; padding: 60px 26px; text-align: center; }
-#leer .modul { width: 84px; height: 94px; background: linear-gradient(var(--gehaeuse) 0 0) center 26px / 58px 44px no-repeat, var(--linie); margin-bottom: 8px; }
-#leer strong { font-size: 19px; }
-#sichern { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
-#sichern button, #sichern label { position: relative; flex: 1; min-height: 48px; display: grid; place-items: center; padding: 0 10px; border-radius: 24px; background: var(--knopfgrau); font-size: 14px; font-weight: 600; }
-#sichern #design { flex-basis: 100%; background: var(--dunkel); color: var(--hell); }
-#sichern a { flex-basis: 100%; padding: 12px; text-align: center; font-size: 12.5px; color: color-mix(in srgb, var(--dunkel) 68%, var(--gehaeuse)); }
+.modul { --plastik: #8E8B84; position: relative; padding: 17px 7px 12px; border-radius: 8px 8px 5px 5px; background: var(--plastik);
+  box-shadow: inset 0 2px 0 #fff5, inset 2px 0 0 #fff2, inset -2px 0 0 #0002, 0 4px 0 color-mix(in srgb, var(--plastik) 62%, #000); transition: transform 60ms, box-shadow 60ms; }
+.modul::before { content: ""; position: absolute; left: 9px; right: 9px; top: 5px; height: 8px; background: repeating-linear-gradient(#0004 0 2px, #fff3 2px 3px, transparent 3px 4px); border-radius: 2px; }
+.modul::after { content: ""; position: absolute; left: 50%; bottom: 3px; margin-left: -6px; border: solid transparent; border-width: 5.5px 6px 0; border-top-color: #0005; }
+.modul[data-art="gba"] { --plastik: #55535F; } .modul[data-art="gbc"] { --plastik: #6E5BA8; }
+.start:active .modul { transform: translateY(3px); box-shadow: inset 0 2px 0 #fff5, 0 1px 0 color-mix(in srgb, var(--plastik) 62%, #000); }
+.aufkleber { display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; border-radius: 4px; background: var(--hell); box-shadow: 0 0 0 1px #0004; }
+.aufkleber img { width: 100%; height: 100%; object-fit: cover; } .aufkleber img.pixel { object-fit: contain; background: #0D0B12; }
+.aufkleber span { padding: 6px; font-size: 13px; line-height: 1.15; font-weight: 600; text-align: center; color: var(--dunkel); overflow-wrap: anywhere; }
+.titel { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 33px; margin: 11px 1px 0; font-size: 13.5px; line-height: 1.2; font-weight: 600; overflow-wrap: break-word; }
+.fuss { display: flex; align-items: center; justify-content: space-between; height: 30px; margin: 0 1px; }
+.fuss small { font-size: 12.5px; color: var(--leise); }
+.mehr { display: grid; place-items: center; width: 48px; height: 44px; margin-right: -12px; color: var(--leise); }
+
+#leer { display: grid; justify-items: center; gap: 10px; padding: 50px 26px; text-align: center; }
+#leer .modul { width: 112px; margin-bottom: 14px; } #leer strong { font: 600 22px var(--pixel); }
+#sichern { margin-top: 32px; } #sichern h2 { margin-bottom: 12px; }
+#sichern a { display: block; padding: 18px; text-align: center; font-size: 13px; color: var(--leise); }
 
 /* ---------- Menüs ---------- */
-dialog { margin: auto auto 0; width: 100%; max-width: 480px; max-height: calc(100% - var(--oben) - 12px); overflow-y: auto; overscroll-behavior: contain; border: 0;
-  border-radius: 20px 20px 0 0; background: var(--gehaeuse); color: var(--dunkel); padding: 18px 16px calc(var(--unten) + 14px); touch-action: pan-y; }
-dialog::backdrop { background: rgb(54 14 49 / .6); }
-dialog h2 { font-size: 18px; font-weight: 600; margin: 0 2px 12px; overflow-wrap: anywhere; }
-dialog > button, .paar button, .platz button, #coverform button { width: 100%; min-height: 50px; border-radius: 25px; background: var(--schatten); font-size: 15px; font-weight: 600; }
-dialog > button + button { margin-top: 8px; }
-dialog button:active { filter: brightness(.94); }
-dialog button.rot { background: var(--rot); color: var(--aufrot); }
-button:disabled { opacity: .35; }
-.paar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
-.schalter::after { content: " aus"; font-weight: 500; opacity: .65; }
-.schalter[aria-pressed="true"] { background: var(--dunkel) !important; color: var(--hell); }
-.schalter[aria-pressed="true"]::after { content: " an"; }
-#plaetze { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 14px; }
-.platz small { display: block; margin: 5px 0; text-align: center; font-size: 11.5px; white-space: nowrap; }
-.platz button { min-height: 48px; font-size: 13.5px; } .platz button + button { margin-top: 6px; }
-.vorschau { display: grid; place-items: center; aspect-ratio: 3 / 2; border-radius: 8px; overflow: hidden; background: var(--dunkel); color: color-mix(in srgb, var(--hell) 78%, var(--dunkel)); font-size: 12px; }
-.vorschau img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
-#menue-info { min-height: 26px; padding: 6px 2px 0; text-align: center; font-size: 13px; }
-#menue > #m-bibliothek { margin-top: 8px; }
-#auswahl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
-#auswahl button { display: grid; justify-items: center; gap: 7px; padding: 10px 4px 9px; border-radius: 14px; background: var(--schatten); font-size: 12.5px; line-height: 1.15; font-weight: 600; }
-#auswahl button[aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--rot); }
-#auswahl svg { width: 58px; height: 89px; } #auswahl span { display: grid; place-items: center; min-height: 29px; }
-#coverform { display: flex; gap: 8px; } #coverform button { flex: 0 0 92px; min-height: 48px; }
-#covername { flex: 1; min-width: 0; height: 48px; padding: 0 16px; border: 2px solid var(--linie); border-radius: 24px; background: #FBF9E8; color: inherit; font: inherit; font-size: 16px;
+/* absolute statt fixed: so reicht das Menü bis ganz nach unten, siehe flaeche.ts */
+dialog { position: absolute; inset: auto 0 calc(100% - var(--hoehe, 100%)); margin: 0 auto; width: 100%; max-width: 480px; max-height: calc(var(--hoehe, 100%) - var(--oben) - 12px); overflow-y: auto; overscroll-behavior: contain; border: 0;
+  border-radius: 22px 22px 0 0; background: var(--gehaeuse); color: var(--dunkel); padding: 26px 16px calc(var(--unten) + 16px); touch-action: pan-y; box-shadow: inset 0 3px 0 var(--rand); }
+dialog::before { content: ""; position: absolute; left: 50%; top: 10px; width: 44px; height: 6px; margin-left: -22px; border-radius: 3px; background: var(--linie); }
+dialog::backdrop { background: rgb(20 8 20 / .62); }
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] { animation: hoch .26s cubic-bezier(.2, .9, .3, 1); } dialog[open]::backdrop { animation: ein .2s; }
+  @keyframes hoch { from { transform: translateY(60%); } } @keyframes ein { from { opacity: 0; } } }
+dialog > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 2px 14px; }
+dialog h2 { font-size: 21px; line-height: 1.15; overflow-wrap: anywhere; }
+dialog h3 { font-size: 17px; margin: 20px 2px 10px; }
+.pause { flex: none; font-size: 15px; color: var(--leise); }
+.pause::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 50%; background: #E3123F; box-shadow: 0 0 6px #E3123F88; }
+.neben { margin-top: 14px; } .gruppe + .gruppe { margin-top: 14px; }
+
+#plaetze { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
+.platz { position: relative; display: flex; flex-direction: column; padding: 7px; border-radius: 12px 12px 22px 12px; background: var(--dunkel); color: var(--hell); }
+.platz b { position: absolute; left: 7px; top: 7px; padding: 2px 5px; font-size: 15px; font-weight: 600; }
+.vorschau { aspect-ratio: 3 / 2; overflow: hidden; border-radius: 4px; background: #0D0B12; }
+.vorschau img { display: block; width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
+.platz small { margin: 7px 0; text-align: center; font-size: 12px; white-space: nowrap; }
+.platz button { min-height: 44px; font-size: 14px; border-radius: 9px; }
+.platz button.ersetzen { background: none; box-shadow: none; color: var(--hell); font-weight: 500; font-size: 13px; margin: 2px 0 -5px; }
+.platz button.leer { flex: 1; display: grid; place-content: center; justify-items: center; gap: 9px; min-height: 104px; padding-top: 12px; background: none; box-shadow: none; color: var(--hell); }
+#menue-info { min-height: 18px; padding: 6px 2px 4px; text-align: center; font-size: 13px; }
+#schalter { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+#schalter button { position: relative; display: grid; place-content: center; justify-items: center; gap: 8px; height: 68px; font-size: 13px; }
+/* Lämpchen zeigt an/aus */
+.lampe::after { content: ""; position: absolute; right: 8px; top: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--unterkante); }
+.lampe[aria-pressed="true"]::after { background: #E3123F; box-shadow: 0 0 6px #E3123F; }
+
+#auswahl { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 10px; margin-bottom: 20px; }
+#auswahl button { display: grid; justify-items: center; gap: 7px; width: calc((100% - 20px) / 3); padding: 12px 4px 9px; font-size: 13px; line-height: 1.15; }
+#auswahl button[aria-pressed="true"] { background: var(--dunkel); color: var(--hell); }
+#auswahl svg { width: 56px; height: 86px; } #auswahl span { display: grid; place-items: center; min-height: 30px; }
+#coverform { display: flex; gap: 10px; } #coverform button { flex: 0 0 92px; min-height: 48px; }
+#covername { flex: 1; min-width: 0; height: 48px; padding: 0 14px; border: 2px solid var(--unterkante); border-radius: 12px; background: var(--rand); color: #26202A; font: inherit; font-size: 16px;
   -webkit-user-select: text; user-select: text; -webkit-appearance: none; appearance: none; }
-#treffer { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; min-height: 130px; padding: 14px 0; font-size: 14px; }
-#treffer img { width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 8px; background: var(--schatten); }
-#treffer small { display: block; font-size: 10.5px; line-height: 1.2; overflow-wrap: anywhere; }
+[data-design="pop"] #covername { background: #FFF9E6; }
+#treffer { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; min-height: 130px; padding: 16px 0 4px; font-size: 14px; }
+#treffer img { width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 6px; background: var(--schatten); }
+#treffer small { display: block; margin-top: 4px; font-size: 11.5px; line-height: 1.2; overflow-wrap: anywhere; }
 
 /* Hinweis, wenn das iPhone quer gehalten wird */
 #quer { display: none; position: fixed; inset: 0; z-index: 10; place-items: center; background: var(--dunkel); color: var(--hell); font-size: 20px; }

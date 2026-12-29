@@ -6,6 +6,9 @@ const listen = new Map<string, Promise<string[]>>();
 /** Name ohne Zusätze wie (U), [!] oder (Rev 1). */
 export const kurz = (titel: string) => titel.replace(/\s*[([][^)\]]*[)\]]/g, '').replace(/_/g, ' ').replace(/\s+/g, ' ').trim() || titel;
 
+/** Schöner Titel für die Anzeige: "Legend of Zelda, The - The Minish Cap" → "The Legend of Zelda: The Minish Cap" */
+export const anzeige = (titel: string) => kurz(titel).replace(/^(.+?), (The|A|An)(?= - |$)/i, '$2 $1').replace(/ - /, ': ');
+
 const woerter = (s: string) =>
   kurz(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['’.]/g, '')
     .split(/[^a-z0-9]+/).filter((x) => x && !['the', 'and', 'version', 'of', 'a'].includes(x));

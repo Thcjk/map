@@ -37,49 +37,60 @@
 
   <section id="bibliothek">
     <header><h1 id="logo"></h1>
-      <label id="import" aria-label="Spiel importieren"><span>+</span><input id="datei" type="file" multiple></label></header>
+      <div id="knoepfe">
+        <button id="design" class="rund" data-symbol="design" aria-label="Design wechseln"></button>
+        <label id="import" class="rund rot" data-symbol="plus" aria-label="Spiel importieren"><input id="datei" type="file" multiple></label>
+      </div></header>
     <p id="info" role="status"></p>
     <div id="zuletzt"></div>
-    <div id="leer"><div class="modul"></div><strong>Noch keine Spiele</strong>
+    <div id="leer"><div class="modul"><div class="aufkleber"></div></div><strong>Noch keine Spiele</strong>
       <p>Tippe oben auf den roten Knopf und wähle in der Dateien-App ein Spiel (.gb, .gbc, .gba oder .zip).</p></div>
-    <h2 id="alle" hidden>Alle Spiele <span id="anzahl"></span></h2>
+    <div id="alle" hidden><h2>Spiele <span id="anzahl"></span></h2>
+      <div id="filter" role="group" aria-label="Filter"><button data-filter="alle">Alle</button><button data-filter="gba">GBA</button><button data-filter="gb">GB</button></div></div>
     <ul id="liste"></ul>
     <footer id="sichern" hidden>
-      <button id="design">Design wechseln</button>
-      <button id="export">Spielstände sichern</button>
-      <label>Wiederherstellen<input id="import-staende" type="file"></label>
+      <h2>Spielstände</h2>
+      <div class="gruppe">
+        <button id="export" data-symbol="sichern">Alle sichern</button>
+        <label data-symbol="holen">Wiederherstellen<input id="import-staende" type="file"></label>
+      </div>
       <a href="./lizenzen.txt">Lizenzen</a>
     </footer>
   </section>
 
   <dialog id="menue">
-    <h2 id="menue-titel"></h2>
-    <button id="m-weiter" class="rot gross">Fortsetzen</button>
+    <header><h2 id="menue-titel"></h2><span class="pause">Pause</span></header>
+    <button id="m-weiter" class="haupt" data-symbol="start">Fortsetzen</button>
+    <h3>Speicherplätze</h3>
     <div id="plaetze"></div>
     <p id="menue-info" role="status"></p>
-    <div class="paar"><button id="m-schnell" class="schalter">Schnellvorlauf</button><button id="m-ton" class="schalter">Ton</button></div>
-    <div class="paar"><button id="m-neu">Neustart</button><button id="m-design">Design</button></div>
-    <button id="m-bibliothek">Bibliothek</button>
+    <div id="schalter">
+      <button id="m-schnell" class="lampe" data-symbol="schnell">Vorlauf</button><button id="m-ton" class="lampe" data-symbol="ton">Ton</button>
+      <button id="m-design" data-symbol="design">Design</button><button id="m-neu" data-symbol="neu">Neustart</button>
+    </div>
+    <button id="m-bibliothek" class="neben" data-symbol="heim">Zur Bibliothek</button>
   </dialog>
   <dialog id="aktionen">
-    <h2 id="aktionen-titel"></h2>
-    <button data-aktion="neu">Von vorne starten</button>
-    <button data-aktion="cover">Cover suchen</button>
-    <button data-aktion="bild">Eigenes Bild wählen</button>
-    <button data-aktion="name">Umbenennen</button>
-    <button data-aktion="loeschen" class="rot">Löschen</button>
-    <button data-aktion="zu">Abbrechen</button>
+    <header><h2 id="aktionen-titel"></h2></header>
+    <div class="gruppe">
+      <button data-aktion="neu" data-symbol="neu">Von vorne starten</button>
+      <button data-aktion="cover" data-symbol="lupe">Cover suchen</button>
+      <button data-aktion="bild" data-symbol="bild">Eigenes Bild wählen</button>
+      <button data-aktion="name" data-symbol="stift">Umbenennen</button>
+    </div>
+    <div class="gruppe"><button data-aktion="loeschen" class="gefahr" data-symbol="weg">Löschen</button></div>
+    <button data-aktion="zu" class="neben">Abbrechen</button>
   </dialog>
   <dialog id="coversuche">
-    <h2>Cover suchen</h2>
+    <header><h2>Cover suchen</h2></header>
     <form id="coverform"><input id="covername" type="search" enterkeyhint="search" autocomplete="off" aria-label="Name des Spiels"><button>Suchen</button></form>
     <div id="treffer"></div>
-    <button data-aktion="zu">Abbrechen</button>
+    <button data-aktion="zu" class="neben">Abbrechen</button>
   </dialog>
   <dialog id="designs">
-    <h2>Design</h2>
+    <header><h2>Design</h2></header>
     <div id="auswahl"></div>
-    <button id="design-fertig" class="rot">Fertig</button>
+    <button id="design-fertig" class="haupt">Fertig</button>
   </dialog>
   <input id="bilddatei" type="file" accept="image/*" hidden>
   <div id="quer"><p>Bitte halte das iPhone hochkant.</p></div>

@@ -3,7 +3,8 @@ import * as emu from './emulator';
 import { el, zeichne } from './bild';
 import { zeichneGeraet } from './geraet';
 import { aendern, romDaten, spielMitId, stand, standSpeichern, type Platz, type Spiel } from './speicher';
-import { kurz } from './cover';
+import { anzeige } from './cover';
+import { symbol } from './symbole';
 import type { TastenZustand } from './tasten';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -13,6 +14,7 @@ let spiel: Spiel | null = null;
 let letztesSram: Uint8Array | null = null;
 let bereit = false; // erst sichern, wenn das Spiel wirklich läuft
 let schnell = false;
+let letztesBild: string | undefined; // kleines Bild des letzten Moments, für die Bibliothek
 let hinweisBis = 0;
 
 const tonAn = () => localStorage.getItem('ton') !== 'aus';
@@ -28,7 +30,7 @@ async function sichereSram() {
 }
 async function sichereAuto() {
   const z = spiel && bereit ? emu.leseZustand() : null;
-  if (z) await standSpeichern(spiel!.id, 'auto', z);
+  if (z) await standSpeichern(spiel!.id, 'auto', z, letztesBild);
 }
 const sichereAlles = () => Promise.all([sichereSram(), sichereAuto()]).catch((e) => {
   sage(e?.name === 'QuotaExceededError' ? 'Speicher voll: Spielstand nicht gesichert!' : 'Spielstand konnte nicht gesichert werden!');
@@ -66,6 +68,7 @@ export async function spielen(s: Spiel, fortsetzen: boolean) {
     meldung.textContent = `Fehler: ${(e as Error).message}`;
     return;
   }
+  letztesBild = auto?.bild;
   letztesSram = sram ? new Uint8Array(sram.daten) : null;
   meldung.textContent = '';
   setTimeout(() => {
@@ -94,29 +97,32 @@ export function menueEinrichten(tasten: TastenZustand) {
     const id = spiel!.id;
     const zeilen = await Promise.all((['1', '2', '3'] as Platz[]).map(async (p) => {
       const s = await stand(id, p);
-      const vorschau = el('div', 'vorschau');
-      if (s?.bild) { const i = new Image(); i.src = s.bild; i.alt = ''; vorschau.append(i); } else vorschau.append(s ? 'Stand' : 'leer');
-      const speichern = el('button', '', 'Speichern') as HTMLButtonElement;
-      speichern.onclick = async () => {
+      const speichern = async () => {
         if (s && !confirm(`Platz ${p} überschreiben?`)) return;
         const z = emu.leseZustand();
         try {
           if (!z) throw new Error('Zustand nicht lesbar');
-          const mini = bild ? (await zeichne(bild, 240)).toDataURL('image/png') : undefined;
-          await standSpeichern(id, p, z, mini);
-          $('menue-info').textContent = `Auf Platz ${p} gespeichert.`;
+          await standSpeichern(id, p, z, letztesBild);
+          $('menue-info').textContent = `Auf Platz ${p} gespeichert`;
         } catch { $('menue-info').textContent = 'Speichern hat nicht geklappt.'; }
         await plaetze();
       };
-      const laden = el('button', 'rot', 'Laden') as HTMLButtonElement;
-      laden.disabled = !s;
-      laden.onclick = () => {
+      const knopf = (text: string, klasse: string, f: () => void) => { const k = el('button', klasse, text); k.onclick = f; return k; };
+      if (!s) { // leerer Platz: die ganze Karte ist der Speichern-Knopf
+        const k = knopf('Speichern', 'leer', speichern);
+        k.insertAdjacentHTML('afterbegin', symbol('plus', 18));
+        k.setAttribute('aria-label', `Auf Platz ${p} speichern`);
+        return el('div', 'platz', el('b', '', p), k);
+      }
+      const vorschau = el('div', 'vorschau');
+      if (s.bild) { const i = new Image(); i.src = s.bild; i.alt = ''; vorschau.append(i); }
+      const laden = knopf('Laden', 'rot', () => {
         menue.close(); // startet das Spiel wieder
-        emu.ladeZustand(new Uint8Array(s!.daten));
+        emu.ladeZustand(new Uint8Array(s.daten));
         sage(`Platz ${p} geladen`);
-      };
-      const wann = s ? new Date(s.zeit).toLocaleString('de-CH', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '–';
-      return el('div', 'platz', vorschau, el('small', '', `${p} · ${wann}`), speichern, laden);
+      });
+      const wann = new Date(s.zeit).toLocaleString('de-CH', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' });
+      return el('div', 'platz', vorschau, el('small', '', `${p} · ${wann.replace(',', '')}`), laden, knopf('Ersetzen', 'ersetzen', speichern));
     }));
     $('plaetze').replaceChildren(...zeilen);
   };
@@ -131,7 +137,8 @@ export function menueEinrichten(tasten: TastenZustand) {
     tasten.allesLos();
     bild = await emu.spielbild(); // geht nur, solange das Spiel läuft
     emu.pause();
-    $('menue-titel').textContent = kurz(spiel.titel);
+    if (bild) letztesBild = (await zeichne(bild, 240).catch(() => null))?.toDataURL('image/png') ?? letztesBild;
+    $('menue-titel').textContent = anzeige(spiel.titel);
     $('menue-info').textContent = '';
     schalter();
     await plaetze();

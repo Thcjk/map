@@ -33,6 +33,7 @@ Spiele und Spielstände verlassen das Gerät nicht. Für ein Cover ruft die App 
 | Kern gambatte (GB/GBC) | GPL-2.0 | https://github.com/EmulatorJS/gambatte-libretro |
 | Kern mGBA (GBA) | MPL-2.0 | https://github.com/EmulatorJS/mgba |
 | RetroArch (in beiden Kernen) | GPL-3.0 | https://github.com/EmulatorJS/RetroArch |
+| Pixelify Sans (Schrift) | OFL-1.1 | https://github.com/eifetx/Pixelify-Sans |
 | fflate (ZIP) | MIT | https://github.com/101arrowz/fflate |
 
 Volltexte liegen in `vendor/`. Die Kerne sind unveränderte Dateien aus den npm-Paketen `@emulatorjs/core-*` 4.2.3.
