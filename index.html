@@ -15,16 +15,11 @@
     <section id="rahmen">
       <div id="bild">
         <div id="spiel"></div>
-        <div id="auswahl">
-          <strong>Prototyp</strong>
-          <button data-test="testspiele/ucity.gbc">GBC-Test: µCity</button>
-          <button data-test="testspiele/sternenfang.gba">GBA-Test: Sternenfang</button>
-          <label>Eigene Datei öffnen<input id="datei" type="file"></label>
-        </div>
       </div>
       <p id="meldung" role="status"></p>
     </section>
     <section id="bedienung">
+      <button id="aus" aria-label="Ausschalten und zur Bibliothek">◀ OFF • ON ▶</button>
       <div class="zone" data-zone="l"><b class="schulter" data-taste="l">L</b></div>
       <div class="zone" data-zone="r"><b class="schulter" data-taste="r">R</b></div>
       <div class="zone" data-zone="kreuz"><div id="kreuz"></div></div>
@@ -33,6 +28,26 @@
       <div class="zone" data-zone="start"><b class="pille" data-taste="start"></b><i>START</i></div>
     </section>
   </main>
+  <section id="bibliothek">
+    <h1>Meine Spiele</h1>
+    <label id="import">+ Spiel importieren<input id="datei" type="file" multiple></label>
+    <p id="info" role="status"></p>
+    <p id="leer">Noch keine Spiele. Tippe oben und wähle in der Dateien-App eine Datei mit .gb, .gbc, .gba oder .zip.</p>
+    <ul id="liste"></ul>
+    <p class="test">Testspiele:
+      <button data-test="testspiele/ucity.gbc">µCity (GBC)</button>
+      <button data-test="testspiele/sternenfang.gba">Sternenfang (GBA)</button>
+    </p>
+  </section>
+  <dialog id="aktionen">
+    <h2 id="aktionen-titel"></h2>
+    <button data-aktion="bild">Bild wählen</button>
+    <button data-aktion="bild-weg">Eigenes Bild entfernen</button>
+    <button data-aktion="name">Umbenennen</button>
+    <button data-aktion="loeschen">Löschen</button>
+    <button data-aktion="zu">Abbrechen</button>
+  </dialog>
+  <input id="bilddatei" type="file" accept="image/*" hidden>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

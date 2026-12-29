@@ -17,6 +17,8 @@ interface Ejs {
   gameManager?: {
     functions: { simulateInput(spieler: number, taste: number, wert: number): void };
     saveSaveFiles(): void;
+    screenshot(): Promise<Uint8Array>;
+    FS: { syncfs(laden: boolean, fertig: (fehler?: unknown) => void): void };
   };
 }
 declare global { interface Window { EJS_emulator?: Ejs; [name: `EJS_${string}`]: unknown } }
@@ -89,4 +91,26 @@ export function hintergrund(weg: boolean) {
     e.play();
     tonWecken();
   }
+}
+
+/** Sichert den Spielstand und wartet, bis er im Browserspeicher liegt (höchstens 2 Sekunden). */
+export async function beenden() {
+  hintergrund(true);
+  const e = ejs();
+  if (!e?.started) return;
+  await Promise.race([
+    new Promise<void>((ok) => e.gameManager!.FS.syncfs(false, () => ok())),
+    new Promise<void>((ok) => setTimeout(ok, 2000)),
+  ]);
+}
+
+/** Aktuelles Spielbild als PNG, oder null, wenn es nicht rechtzeitig kommt (braucht ein laufendes Spiel). */
+export async function spielbild(): Promise<Blob | null> {
+  const e = ejs();
+  if (!e?.started || e.paused) return null;
+  const png = await Promise.race([
+    e.gameManager!.screenshot().catch(() => null),
+    new Promise<null>((ok) => setTimeout(() => ok(null), 1000)),
+  ]);
+  return png && new Blob([png.slice()], { type: 'image/png' });
 }

@@ -50,8 +50,12 @@ export function verbindeTasten(bereich: HTMLElement, melde: (t: Taste, an: boole
   document.addEventListener('visibilitychange', allesLos);
 
   // iOS: Lupe, Doppeltipp-Zoom, Scrollen und Kontextmenü unterbinden.
-  bereich.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
-  document.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+  bereich.addEventListener('touchstart', (e) => {
+    if ((e.target as Element).closest('[data-zone]')) e.preventDefault(); // OFF/ON soll normal klickbar bleiben
+  }, { passive: false });
+  document.addEventListener('touchmove', (e) => {
+    if (!(e.target as Element).closest?.('#bibliothek')) e.preventDefault(); // nur die Bibliothek darf scrollen
+  }, { passive: false });
   document.addEventListener('gesturestart', (e) => e.preventDefault());
   document.addEventListener('contextmenu', (e) => e.preventDefault());
   return zustand;
