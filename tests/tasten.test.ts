@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { aOderB, richtungen, TastenZustand } from '../src/tasten';
-import { systemAusName } from '../src/emulator';
+import { systemAusName } from '../src/masse';
 
 test('Steuerkreuz: gerade, diagonal, Mitte', () => {
   expect(richtungen(40, 5, 10)).toEqual(['rechts']);

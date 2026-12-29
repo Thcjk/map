@@ -1,6 +1,6 @@
 // Macht aus einer gewählten Datei (.gb, .gbc, .gba oder .zip) eine Liste von Spielen. Ohne Browser-Speicher, gut testbar.
 import { unzipSync } from 'fflate';
-import { systemAusName, type System } from './emulator';
+import { systemAusName, type System } from './masse';
 
 export interface Rom { titel: string; endung: string; system: System; daten: Uint8Array }
 

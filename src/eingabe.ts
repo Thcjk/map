@@ -20,7 +20,7 @@ export function verbindeTasten(bereich: HTMLElement, melde: (t: Taste, an: boole
   const werte = (e: PointerEvent, zone: HTMLElement): Taste[] => {
     const p = { x: e.clientX, y: e.clientY };
     if (zone.dataset.zone === 'kreuz') {
-      const m = mitte(zone);
+      const m = mitte(bereich.querySelector('#kreuz')!);
       return richtungen(p.x - m.x, p.y - m.y, 10);
     }
     if (zone.dataset.zone === 'ab') return aOderB(p, mitte(bild('a')!), mitte(bild('b')!));
@@ -54,7 +54,7 @@ export function verbindeTasten(bereich: HTMLElement, melde: (t: Taste, an: boole
     if ((e.target as Element).closest('[data-zone]')) e.preventDefault(); // OFF/ON soll normal klickbar bleiben
   }, { passive: false });
   document.addEventListener('touchmove', (e) => {
-    if (!(e.target as Element).closest?.('#bibliothek')) e.preventDefault(); // nur die Bibliothek darf scrollen
+    if (!(e.target as Element).closest?.('#bibliothek, dialog')) e.preventDefault(); // nur Bibliothek und Menüs dürfen scrollen
   }, { passive: false });
   document.addEventListener('gesturestart', (e) => e.preventDefault());
   document.addEventListener('contextmenu', (e) => e.preventDefault());
