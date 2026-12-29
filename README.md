@@ -1,4 +1,4 @@
-# Happy Childhood
+# GAME BOY
 
 Emulator als Web-App fürs iPhone (Hochformat) für Game Boy, Game Boy Color und Game Boy Advance.
 App: https://thcjk.github.io/map/

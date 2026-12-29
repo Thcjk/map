@@ -2,11 +2,11 @@ import './style.css';
 import { bibliothek } from './bibliothek';
 import { verbindeTasten } from './eingabe';
 import { taste, tonWecken } from './emulator';
-import { beschrifte, zeichneGeraet } from './geraet';
+import { setzeDesign, zeichneGeraet } from './geraet';
 import { menueEinrichten, spielen } from './spiel';
 import type { System } from './masse';
 
-beschrifte();
+setzeDesign(localStorage.getItem('design'));
 zeichneGeraet('gb');
 window.addEventListener('resize', () => zeichneGeraet((document.body.dataset.system as System) || 'gb'));
 

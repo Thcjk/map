@@ -1,4 +1,4 @@
-Happy Childhood – Lizenzen
+GAME BOY – Lizenzen
 
 Diese App: GPL-3.0-or-later. Quellcode: https://github.com/Thcjk/map
 EmulatorJS 4.2.3: GPL-3.0. https://github.com/EmulatorJS/EmulatorJS (Text: ejs/LICENSE.txt)

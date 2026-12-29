@@ -1,10 +1,13 @@
 // Zeichnet das Gerät nach der Vorlage und legt fest, wo die Tasten und ihre Trefferflächen liegen.
 // Alle Lagen sind Anteile der Vorlage; ein einziger Ort für Bild UND Berührung, damit nichts auseinanderläuft.
 import { BILD, type System } from './masse';
+import { designMitId } from './designs';
+import { konturBedienung, konturGehaeuse, konturSchriftzug } from './kontur';
 import { schreibe, schriftzug, textBild } from './schrift';
 
 const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector<T>(s)!;
 const DUNKEL = '#360E31', ROT = '#85002F', LINIE = '#C0BBA1', SCHATTEN = '#DFD8BE', RAND = '#FAF6E2', LILA = '#7A5778';
+let design = designMitId(null);
 const WINKEL = -24.5; // Schräglage von A/B, Select/Start, Lautsprecher und Schatten
 
 const n = (x: number) => x.toFixed(1);
@@ -66,7 +69,7 @@ function bedienung(w: number, hGanz: number, unten: number, gba: boolean) {
   const knopfSchatten = [B, A].map((p) => gedreht(p.x, p.y, schatten(-r, 2 * r, 98 * k))).join('');
   const px = 0.441 * w, py = Math.min(y(0.875), h - 13);
 
-  $('#zeichnung').innerHTML = `<svg width="${n(w)}" height="${n(hGanz)}" viewBox="0 0 ${n(w)} ${n(hGanz)}" aria-hidden="true">
+  const original = () => `<svg width="${n(w)}" height="${n(hGanz)}" viewBox="0 0 ${n(w)} ${n(hGanz)}" aria-hidden="true">
     <defs>
       <linearGradient id="auslauf" x1="0" y1="0" x2="0" y2="1"><stop offset=".2" stop-color="#D6CFB2"/><stop offset="1" stop-color="#D6CFB2" stop-opacity="0"/></linearGradient>
       <clipPath id="flaeche">${gedreht((A.x + B.x) / 2, (A.y + B.y) / 2, '').replace('</g>', '').replace('<g ', '<rect x="' + n(-37 * k - r - 9 * k) + '" y="' + n(-r - 9 * k) + '" width="' + n(2 * (46 * k + r)) + '" height="' + n(2 * r + 18 * k) + '" rx="' + n(r + 9 * k) + '" ').replace(/>$/, '/>')}</clipPath>
@@ -88,6 +91,8 @@ function bedienung(w: number, hGanz: number, unten: number, gba: boolean) {
     ${gedreht(B.x + 21 * k, B.y + 44 * k, text('B', 0, 0, 11 * k, DUNKEL))}${gedreht(A.x + 21 * k, A.y + 44 * k, text('A', 0, 0, 11 * k, DUNKEL))}
     ${pille('select', Se)}${pille('start', St)}
     ${gba ? schulter('l') + schulter('r') : ''}</svg>`;
+  $('#zeichnung').innerHTML = !design.kontur ? original() : `<svg width="${n(w)}" height="${n(hGanz)}" aria-hidden="true">${
+    konturBedienung(design, { w, h, hGanz, unten, k, K, A, B, Se, St, arm, halb, r, gba })}</svg>`;
 
   // Trefferflächen (immer grösser als das Sichtbare, mindestens 48 px). Spätere liegen über früheren.
   const lage = (zone: string, l: number, t: number, re: number, u: number) => {
@@ -111,6 +116,7 @@ export function zeichneGeraet(system: System) {
   const w = innerWidth, h = innerHeight, dpr = devicePixelRatio;
   const stil = getComputedStyle($('#sicher'));
   const oben = parseFloat(stil.paddingTop) || 0, unten = parseFloat(stil.paddingBottom) || 0;
+  $('#gehaeuse').innerHTML = design.kontur ? konturGehaeuse(design, w, h, oben, unten) : '';
   const [bw, bh] = BILD[system];
   // Spielbild so gross wie möglich, auf ganze Gerätepixel gerundet, Seitenverhältnis bleibt
   const seite = gba ? 11 + 11 : 47 + 13;
@@ -123,11 +129,18 @@ export function zeichneGeraet(system: System) {
   bedienung(feld.width, feld.height, unten, gba);
 }
 
-/** Feste Beschriftungen einmalig einsetzen. */
-export function beschrifte() {
+/** Wechselt das Design: Farben für style.css setzen und alle Beschriftungen neu schreiben. */
+export function setzeDesign(id: string | null) {
+  design = designMitId(id);
+  const wurzel = document.documentElement;
+  wurzel.removeAttribute('style'); // Farben des vorherigen Designs weg, es gelten wieder die aus style.css
+  for (const [name, wert] of Object.entries(design.css)) wurzel.style.setProperty(`--${name}`, wert);
+  document.body.dataset.design = design.id;
+  const zug = (h: number, bibliothek = false) => (design.kontur ? konturSchriftzug(design, h, bibliothek) : schriftzug(h));
   $('#aus').innerHTML = `<span>${textBild('<OFF • ON>', 'geo', 9.5, 1.5, 2.4)}</span>`;
-  $('#stereo').innerHTML = textBild('DOT MATRIX WITH STEREO SOUND', 'geo', 7, 1.5, 2.3);
-  $('#batterie').insertAdjacentHTML('beforeend', textBild('BATTERY', 'geo', 6.4, 1.6, 2));
-  $('#schriftzug').innerHTML = schriftzug(23);
-  $('#logo').innerHTML = schriftzug(29);
+  $('#stereo').innerHTML = design.id === 'original' || design.id === 'klassik' ? textBild('DOT MATRIX WITH STEREO SOUND', 'geo', 7, 1.5, 2.3)
+    : design.id === 'tuerkis' ? '<i></i><i></i><i></i><i></i><i></i><i></i>' : '';
+  $('#batterie').innerHTML = `<i></i>${textBild(design.id === 'lila' ? 'POWER' : 'BATTERY', 'geo', 6.4, 1.6, 2)}`;
+  $('#schriftzug').innerHTML = zug(23);
+  $('#logo').innerHTML = zug(31, true);
 }

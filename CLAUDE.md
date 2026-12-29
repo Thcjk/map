@@ -1,4 +1,4 @@
-# CLAUDE.md – Happy Childhood
+# CLAUDE.md – GAME BOY
 Der Nutzer lernt Webentwicklung: auf Deutsch (Schweizer «ss») einfach erklären, Code verständlich kommentieren.
 
 PWA fürs iPhone, nur Hochformat: Emulator für GB/GBC (gambatte) und GBA (mgba). Vite + TypeScript, kein Backend,
