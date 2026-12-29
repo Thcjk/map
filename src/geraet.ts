@@ -136,6 +136,7 @@ export function setzeDesign(id: string | null) {
   wurzel.removeAttribute('style'); // Farben des vorherigen Designs weg, es gelten wieder die aus style.css
   for (const [name, wert] of Object.entries(design.css)) wurzel.style.setProperty(`--${name}`, wert);
   document.body.dataset.design = design.id;
+  $('meta[name="theme-color"]').setAttribute('content', design.css.gehaeuse ?? '#F2EFD0');
   const zug = (h: number, bibliothek = false) => (design.kontur ? konturSchriftzug(design, h, bibliothek) : schriftzug(h));
   $('#aus').innerHTML = `<span>${textBild('<OFF • ON>', 'geo', 9.5, 1.5, 2.4)}</span>`;
   $('#stereo').innerHTML = design.id === 'original' || design.id === 'klassik' ? textBild('DOT MATRIX WITH STEREO SOUND', 'geo', 7, 1.5, 2.3)

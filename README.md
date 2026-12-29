@@ -14,6 +14,7 @@ Safari und die App auf dem Home-Bildschirm haben getrennte Speicher: Spiele imme
 - **Roter Knopf +**: Spiele aus der Dateien-App importieren (`.gb`, `.gbc`, `.gba`, `.zip`). Sie bleiben auf dem Gerät.
 - **Cover**: wird automatisch gesucht. Über **⋯** ein anderes suchen, ein eigenes Bild wählen, umbenennen oder löschen.
 - **OFF • ON** im Spiel: Menü mit 3 Speicherplätzen, Schnellvorlauf, Ton, Neustart und Bibliothek.
+- **Design**: 5 Designs zur Wahl, unten in der Bibliothek oder im Menü. Wechselt sofort, auch mitten im Spiel.
 - **Automatisch gesichert** wird alle 30 Sekunden, beim App-Wechsel und im Menü. Das Spiel geht genau dort weiter.
 - **Spielstände sichern** erstellt eine Datei mit allen Spielständen. Ab und zu machen: Wer die Websitedaten löscht, verliert sonst alles.
 

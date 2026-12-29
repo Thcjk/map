@@ -45,6 +45,7 @@
     <h2 id="alle" hidden>Alle Spiele <span id="anzahl"></span></h2>
     <ul id="liste"></ul>
     <footer id="sichern" hidden>
+      <button id="design">Design wechseln</button>
       <button id="export">Spielstände sichern</button>
       <label>Wiederherstellen<input id="import-staende" type="file"></label>
       <a href="./lizenzen.txt">Lizenzen</a>
@@ -57,7 +58,8 @@
     <div id="plaetze"></div>
     <p id="menue-info" role="status"></p>
     <div class="paar"><button id="m-schnell" class="schalter">Schnellvorlauf</button><button id="m-ton" class="schalter">Ton</button></div>
-    <div class="paar"><button id="m-neu">Neustart</button><button id="m-bibliothek">Bibliothek</button></div>
+    <div class="paar"><button id="m-neu">Neustart</button><button id="m-design">Design</button></div>
+    <button id="m-bibliothek">Bibliothek</button>
   </dialog>
   <dialog id="aktionen">
     <h2 id="aktionen-titel"></h2>
@@ -73,6 +75,11 @@
     <form id="coverform"><input id="covername" type="search" enterkeyhint="search" autocomplete="off" aria-label="Name des Spiels"><button>Suchen</button></form>
     <div id="treffer"></div>
     <button data-aktion="zu">Abbrechen</button>
+  </dialog>
+  <dialog id="designs">
+    <h2>Design</h2>
+    <div id="auswahl"></div>
+    <button id="design-fertig" class="rot">Fertig</button>
   </dialog>
   <input id="bilddatei" type="file" accept="image/*" hidden>
   <div id="quer"><p>Bitte halte das iPhone hochkant.</p></div>

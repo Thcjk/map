@@ -1,15 +1,11 @@
 import './style.css';
 import { bibliothek } from './bibliothek';
+import { designwahl } from './designwahl';
 import { verbindeTasten } from './eingabe';
 import { taste, tonWecken } from './emulator';
-import { setzeDesign, zeichneGeraet } from './geraet';
 import { menueEinrichten, spielen } from './spiel';
-import type { System } from './masse';
 
-setzeDesign(localStorage.getItem('design'));
-zeichneGeraet('gb');
-window.addEventListener('resize', () => zeichneGeraet((document.body.dataset.system as System) || 'gb'));
-
+designwahl(); // zeichnet das Gerät im gewählten Design
 menueEinrichten(verbindeTasten(document.getElementById('bedienung')!, taste));
 bibliothek(spielen);
 

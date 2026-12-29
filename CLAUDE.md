@@ -6,7 +6,7 @@ GitHub Pages (Haupt-Branch `claude/wander-app-pwa-x1ezcd` veröffentlicht automa
 gehostet, ohne Threads. Keine Spiele/BIOS mitliefern oder verlinken.
 
 ## Stand
-Fertig: Design nach Vorlage, Bibliothek mit Covern, Menü, 3 Plätze + automatisches Fortsetzen, Export/Import, Offline.
+Fertig: 5 Designs (umschaltbar), Bibliothek mit Covern, Menü, 3 Plätze + automatisches Fortsetzen, Export/Import, Offline.
 Vom Nutzer auf dem iPhone bestätigt: Ton sauber, gut spielbar (auch im Stromsparmodus). App-Symbol im Tusche-Stil seines Home-Bildschirms.
 
 ## Aufbau
@@ -14,6 +14,7 @@ Vom Nutzer auf dem iPhone bestätigt: Ton sauber, gut spielbar (auch im Stromspa
 - `src/takt.ts` 60 Schritte/s unabhängig von der Bildrate · `src/ton.ts` durchgehende Tonausgabe (AudioWorklet)
 - `src/emulator.ts` Schicht um EmulatorJS · `src/spiel.ts` laufendes Spiel, Sichern, Menü
 - `src/geraet.ts` zeichnet das Gerät (SVG) und legt die Trefferflächen fest · `src/schrift.ts` Strichschrift
+- Neues Design: Eintrag in `src/designs.ts` (Farben + Formen), Zeichnung in `src/kontur.ts`; `src/designwahl.ts` ist der Dialog
 - `src/tasten.ts` reine Tastenlogik · `src/eingabe.ts` Pointer Events
 - `src/bibliothek.ts`, `src/import.ts`, `src/speicher.ts` (IndexedDB), `src/cover.ts`, `src/sicherung.ts`
 - `public/cover/*.txt` Dateinamen aus libretro-thumbnails (nur echte Dateien, keine Verknüpfungen)

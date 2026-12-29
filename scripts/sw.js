@@ -1,5 +1,5 @@
 // Service Worker: hält die ganze App offline bereit. Version und Dateiliste setzt vite.config.js beim Bauen ein.
-const SPEICHER = 'childhood-__VERSION__';
+const SPEICHER = 'gameboy-__VERSION__';
 const DATEIEN = __DATEIEN__;
 
 self.addEventListener('install', (e) => {
@@ -9,7 +9,7 @@ self.addEventListener('install', (e) => {
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys()
-    .then((k) => Promise.all(k.filter((n) => n.startsWith('childhood-') && n !== SPEICHER).map((n) => caches.delete(n))))
+    .then((k) => Promise.all(k.filter((n) => /^(gameboy|childhood)-/.test(n) && n !== SPEICHER).map((n) => caches.delete(n))))
     .then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', (e) => {
