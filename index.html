@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <title>Taschenkonsole</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#F2EFD0">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <main id="geraet">
+    <section id="rahmen">
+      <div id="bild">
+        <div id="spiel"></div>
+        <div id="auswahl">
+          <strong>Prototyp</strong>
+          <button data-test="testspiele/ucity.gbc">GBC-Test: µCity</button>
+          <button data-test="testspiele/sternenfang.gba">GBA-Test: Sternenfang</button>
+          <label>Eigene Datei öffnen<input id="datei" type="file"></label>
+        </div>
+      </div>
+      <p id="meldung" role="status"></p>
+    </section>
+    <section id="bedienung">
+      <div class="zone" data-zone="l"><b class="schulter" data-taste="l">L</b></div>
+      <div class="zone" data-zone="r"><b class="schulter" data-taste="r">R</b></div>
+      <div class="zone" data-zone="kreuz"><div id="kreuz"></div></div>
+      <div class="zone" data-zone="ab"><b class="rund" data-taste="b">B</b><b class="rund" data-taste="a">A</b></div>
+      <div class="zone" data-zone="select"><b class="pille" data-taste="select"></b><i>SELECT</i></div>
+      <div class="zone" data-zone="start"><b class="pille" data-taste="start"></b><i>START</i></div>
+    </section>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

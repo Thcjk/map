@@ -1,0 +1,19 @@
+{
+  "name": "taschenkonsole",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "ejs": "node scripts/ejs-vorbereiten.mjs",
+    "dev": "npm run ejs && vite",
+    "build": "npm run ejs && tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
